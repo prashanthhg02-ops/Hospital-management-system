@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fa">
+    <title>CarePoint | Hospital Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="CarePoint home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M13 5h6v8h8v6h-8v8h-6v-8H5v-6h8z"/></svg>
+          </span>
+          <span>care<span class="brand-light">point</span><small>HEALTHCARE SYSTEM</small></span>
+        </a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="dashboard"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-link" data-view="patients"><span class="nav-icon">♙</span>Patients<span class="nav-count" id="patient-nav-count">0</span></button>
+          <button class="nav-link" data-view="doctors"><span class="nav-icon">✚</span>Doctors</button>
+          <button class="nav-link" data-view="appointments"><span class="nav-icon">▦</span>Appointments</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <div class="help-icon">✦</div>
+            <strong>Need a hand?</strong>
+            <p>Your care team workspace, all in one place.</p>
+            <span>CarePoint v1.0</span>
+          </div>
+          <div class="profile">
+            <div class="avatar avatar-indigo">AC</div>
+            <div class="profile-copy"><strong>Admin Console</strong><span>Hospital administrator</span></div>
+            <span class="profile-menu">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="today-label" id="today-label"></span>
+            <button class="icon-button" aria-label="Notifications">♧<i></i></button>
+            <div class="avatar avatar-indigo top-avatar">AC</div>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="view active" id="view-dashboard">
+            <div class="page-heading heading-row">
+              <div><div class="eyebrow"><span id="heading-date"></span></div><h1>Good morning, Admin <span class="wave">✦</span></h1><p>Here’s what’s happening at your hospital today.</p></div>
+              <button class="button button-primary" data-action="new-appointment"><span>＋</span> New appointment</button>
+            </div>
+            <div class="stat-grid">
+              <article class="stat-card"><div class="stat-top"><span>Total patients</span><span class="stat-icon mint">♙</span></div><div class="stat-number" id="stat-patients">—</div><div class="stat-foot"><span class="stat-dot green"></span>Registered in the system</div><svg class="sparkline teal-line" viewBox="0 0 100 30" aria-hidden="true"><path d="M1 22 C10 18,12 20,19 15 S30 18,37 12 S48 15,55 10 S66 12,73 7 S86 9,99 2"/></svg></article>
+              <article class="stat-card"><div class="stat-top"><span>Active doctors</span><span class="stat-icon lilac">✚</span></div><div class="stat-number" id="stat-doctors">—</div><div class="stat-foot"><span class="stat-dot violet"></span>Across all specialties</div><svg class="sparkline purple-line" viewBox="0 0 100 30" aria-hidden="true"><path d="M1 22 C10 18,12 20,19 15 S30 18,37 12 S48 15,55 10 S66 12,73 7 S86 9,99 2"/></svg></article>
+              <article class="stat-card"><div class="stat-top"><span>Today’s appointments</span><span class="stat-icon blue">▦</span></div><div class="stat-number" id="stat-appointments">—</div><div class="stat-foot"><span class="stat-dot blue-dot"></span>Scheduled for today</div><svg class="sparkline blue-line" viewBox="0 0 100 30" aria-hidden="true"><path d="M1 22 C10 18,12 20,19 15 S30 18,37 12 S48 15,55 10 S66 12,73 7 S86 9,99 2"/></svg></article>
+              <article class="stat-card"><div class="stat-top"><span>Completed visits</span><span class="stat-icon peach">✓</span></div><div class="stat-number" id="stat-completed">—</div><div class="stat-foot"><span class="stat-dot orange"></span>Visits completed to date</div><svg class="sparkline orange-line" viewBox="0 0 100 30" aria-hidden="true"><path d="M1 22 C10 18,12 20,19 15 S30 18,37 12 S48 15,55 10 S66 12,73 7 S86 9,99 2"/></svg></article>
+            </div>
+            <div class="dashboard-grid">
+              <section class="panel appointments-panel">
+                <div class="panel-heading"><div><h2>Upcoming appointments</h2><p>Your next patient visits</p></div><button class="text-button" data-view-link="appointments">View all <span>→</span></button></div>
+                <div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>DOCTOR</th><th>DATE &amp; TIME</th><th>STATUS</th></tr></thead><tbody id="upcoming-body"></tbody></table></div>
+                <div class="empty-state hidden" id="upcoming-empty">No upcoming appointments. Book a visit to get started.</div>
+              </section>
+              <aside class="panel quick-panel">
+                <div class="panel-heading"><div><h2>Quick actions</h2><p>Jump into your daily tasks</p></div></div>
+                <button class="quick-action" data-action="new-patient"><span class="quick-icon mint">♙</span><span><strong>Add a patient</strong><small>Register a new patient</small></span><b>→</b></button>
+                <button class="quick-action" data-action="new-appointment"><span class="quick-icon blue">▦</span><span><strong>Book appointment</strong><small>Schedule a patient visit</small></span><b>→</b></button>
+                <button class="quick-action" data-view-link="doctors"><span class="quick-icon lilac">✚</span><span><strong>View care team</strong><small>Browse doctors &amp; specialties</small></span><b>→</b></button>
+                <div class="tip-card"><span>✦</span><p><strong>Care tip</strong> Keep patient records up to date for more coordinated care.</p></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view" id="view-patients">
+            <div class="page-heading heading-row"><div><div class="eyebrow">PATIENT CARE</div><h1>Patients</h1><p>Manage your patient records and contact information.</p></div><button class="button button-primary" data-action="new-patient"><span>＋</span> Add patient</button></div>
+            <section class="panel listing-panel"><div class="listing-toolbar"><div><h2>All patients <span class="count-pill" id="patients-count">0</span></h2><p>Search and view registered patient records.</p></div><label class="search-box"><span>⌕</span><input id="patient-search" type="search" placeholder="Search patients..." aria-label="Search patients"></label></div><div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>DATE OF BIRTH</th><th>GENDER</th><th>PHONE</th><th>BLOOD TYPE</th></tr></thead><tbody id="patients-body"></tbody></table></div><div class="empty-state hidden" id="patients-empty">No patients found.</div></section>
+          </section>
+
+          <section class="view" id="view-doctors">
+            <div class="page-heading heading-row"><div><div class="eyebrow">OUR CARE TEAM</div><h1>Doctors</h1><p>Meet the professionals delivering exceptional care.</p></div><button class="button button-primary" data-action="new-doctor"><span>＋</span> Add doctor</button></div>
+            <div class="doctor-grid" id="doctors-grid"></div>
+            <div class="empty-state panel hidden" id="doctors-empty">No doctors are registered yet.</div>
+          </section>
+
+          <section class="view" id="view-appointments">
+            <div class="page-heading heading-row"><div><div class="eyebrow">SCHEDULING</div><h1>Appointments</h1><p>Keep track of patient visits and their status.</p></div><button class="button button-primary" data-action="new-appointment"><span>＋</span> New appointment</button></div>
+            <section class="panel listing-panel"><div class="listing-toolbar"><div><h2>All appointments <span class="count-pill" id="appointments-count">0</span></h2><p>View and update scheduled visits.</p></div><label class="filter-box"><span>Status</span><select id="appointment-filter"><option value="">All appointments</option><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select></label></div><div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>DOCTOR</th><th>SPECIALTY</th><th>DATE &amp; TIME</th><th>REASON</th><th>STATUS</th></tr></thead><tbody id="appointments-body"></tbody></table></div><div class="empty-state hidden" id="appointments-empty">No appointments to display.</div></section>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="modal" id="record-modal">
+      <form id="record-form">
+        <div class="modal-header"><div><div class="eyebrow" id="modal-eyebrow">PATIENT RECORD</div><h2 id="modal-title">Add a patient</h2><p id="modal-description">Enter the patient’s information below.</p></div><button type="button" class="modal-close" aria-label="Close dialog">×</button></div>
+        <div id="modal-fields" class="form-grid"></div>
+        <div class="form-error hidden" id="form-error" role="alert"></div>
+        <div class="modal-footer"><button type="button" class="button button-secondary modal-cancel">Cancel</button><button type="submit" class="button button-primary" id="modal-submit">Save patient</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
